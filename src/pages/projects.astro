@@ -41,36 +41,68 @@ const projects = [
   <head>
     <BaseHead title={`Projects | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
     <style>
+      body {
+        margin: 0;
+        font-family: system-ui, sans-serif;
+        background: #f9fafb;
+      }
+      .projects-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+      }
+      .projects-title {
+        text-align: center;
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 2rem;
+      }
       .projects-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 20px;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      @media (min-width: 640px) {
+        .projects-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (min-width: 1024px) {
+        .projects-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
       }
       .card {
         background: #fff;
         border-radius: 12px;
-        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        padding: 20px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        padding: 1.5rem;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.12);
       }
       .card h2 {
-        margin: 0 0 10px;
-        font-size: 20px;
+        margin: 0 0 0.75rem;
+        font-size: 1.25rem;
       }
       .card p {
         color: #555;
         flex-grow: 1;
+        line-height: 1.5;
       }
       .card a, .card span {
-        margin-top: 15px;
+        margin-top: 1rem;
         display: inline-block;
         text-align: center;
-        padding: 10px 16px;
+        padding: 0.6rem 1rem;
         border-radius: 8px;
         text-decoration: none;
-        font-weight: bold;
+        font-weight: 600;
+        font-size: 0.95rem;
       }
       .card a {
         background: #2563eb;
@@ -87,8 +119,8 @@ const projects = [
   </head>
   <body>
     <Header />
-    <main class="container" style="max-width: 1100px; margin: 0 auto; padding: 40px 20px;">
-      <h1 style="text-align:center; font-size: 32px; margin-bottom: 40px;">🚀 My Projects</h1>
+    <main class="projects-container">
+      <h1 class="projects-title">🚀 My Projects</h1>
 
       <div class="projects-grid">
         {projects.map((project) => (
