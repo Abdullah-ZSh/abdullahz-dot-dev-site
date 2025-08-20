@@ -1,0 +1,71 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+
+// بروجيكتات تجريبية – تقدر تغيرها لاحقاً
+const projects = [
+  {
+    title: "GCRP 4.0",
+    description: "GCRP (General City Role Play) is a dedicated FiveM role-playing server.",
+    link: "https://abdullahz.dev/gcrp",
+    linkLabel: "Read More",
+    status: "done"
+  },
+  {
+    title: "FiveM Hash Generator",
+    description: "A simple and accurate Python tool to generate GTA V / FiveM model hash keys using the official GetHashKey (JOAAT) algorithm.",
+    link: "https://github.com/Abdullah-ZSh/fivem-hash-generator",
+    linkLabel: "View In Github",
+    status: "done"
+  },
+  {
+    title: "GCRP Hub V4",
+    description: "A modern, all-in-one management hub connecting players, staff, and server systems with seamless integration.",
+    link: "#",
+    linkLabel: "Coming Soon",
+    status: "coming"
+  },
+  {
+    title: "Portfolio v2",
+    description: "New Version Of abdullahz.dev Website",
+    link: "#",
+    linkLabel: "Coming Soon",
+    status: "coming"
+  }
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={`Projects | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+  </head>
+  <body>
+    <Header />
+    <main class="container mx-auto px-4 py-12">
+      <h1 class="text-4xl font-bold text-center mb-12">🚀 My Projects</h1>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        {projects.map((project) => (
+          <div class="border border-gray-200 rounded-2xl p-6 shadow-sm bg-white hover:shadow-md transition">
+            <h2 class="text-xl font-semibold mb-2">{project.title}</h2>
+            <p class="text-gray-600 mb-4">{project.description}</p>
+            {project.status === "done" ? (
+              <a href={project.link} target="_blank" rel="noopener noreferrer"
+                class="inline-block bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+                {project.linkLabel}
+              </a>
+            ) : (
+              <span class="inline-block bg-gray-300 text-gray-700 px-4 py-2 rounded-lg cursor-not-allowed">
+                {project.linkLabel}
+              </span>
+            )}
+          </div>
+        ))}
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>
