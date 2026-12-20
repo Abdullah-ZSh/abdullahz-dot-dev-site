@@ -7,10 +7,17 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 const projects = [
   {
     title: "GCRP 4.0",
-    description: "GCRP (General City Role Play) is a dedicated FiveM role-playing server.",
-    link: "https://abdullahz.dev/gcrp",
-    linkLabel: "Read More",
-    status: "done"
+    description: "GCRP (General City Role Play) was a FiveM role-playing server running since 2021, with a structured economy, detailed city features and interactive gameplay.",
+    link: "",
+    linkLabel: "Completed",
+    status: "past"
+  },
+  {
+    title: "Nerv Development",
+    description: "A game programming and development project.",
+    link: "",
+    linkLabel: "In Progress",
+    status: "past"
   },
   {
     title: "FiveM Hash Generator",
@@ -95,7 +102,7 @@ const projects = [
           <div class="card">
             <h2>{project.title}</h2>
             <p>{project.description}</p>
-            {project.status === "done" ? (
+            {project.status === "done" && project.link ? (
               <a href={project.link} target="_blank" rel="noopener noreferrer">{project.linkLabel}</a>
             ) : (
               <span>{project.linkLabel}</span>
