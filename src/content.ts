@@ -17,8 +17,6 @@ interface Project {
   drawing: DrawingName;
   name: string;
   description: string;
-  /** Set when the description is a stand-in, so it is styled as one. */
-  pending?: boolean;
   /** Live address, without the protocol. */
   url?: string;
   /** Shown instead of a link when the project is offline. */
@@ -149,8 +147,8 @@ export const copy: Record<Lang, Copy> = {
         {
           drawing: "compass",
           name: "منصة رُشد",
-          description: "الوصف قريبًا.",
-          pending: true,
+          description:
+            "محتار وش تتخصص؟ رُشد يبدأ معك من الشغل اللي تحبه، ويوريك مهاراته وشهاداته والتخصص والجامعة اللي توصلك له. 42 مهنة، و76 تخصصًا، و31 جامعة.",
           url: "rushd.abdullahz.dev",
         },
         {
@@ -288,8 +286,8 @@ export const copy: Record<Lang, Copy> = {
         {
           drawing: "compass",
           name: "Rushd",
-          description: "Description coming soon.",
-          pending: true,
+          description:
+            "Not sure what to major in? Rushd starts with the job you’d love, then shows you its skills and certificates, and the major and university that get you there. 42 careers, 76 majors and 31 universities.",
           url: "rushd.abdullahz.dev",
         },
         {

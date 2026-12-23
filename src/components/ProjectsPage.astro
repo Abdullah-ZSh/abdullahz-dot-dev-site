@@ -26,7 +26,7 @@ const t = copy[lang].projects;
 						</div>
 						<div class="about">
 							<h2>{project.name}</h2>
-							<p class:list={{ pending: project.pending }}>{project.description}</p>
+							<p>{project.description}</p>
 							{project.url && (
 								<a class="visit" href={`https://${project.url}`}>
 									{t.visit} <bdi dir="ltr">{project.url}</bdi>
@@ -107,7 +107,6 @@ const t = copy[lang].projects;
 		margin-block: 0.9rem 1.4rem;
 		font-size: var(--step-1);
 	}
-	.about .pending,
 	.about .offline {
 		color: var(--muted);
 	}
