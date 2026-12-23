@@ -1,0 +1,34 @@
+---
+import { drawings, type DrawingName } from '../drawings';
+
+interface Props {
+	name: DrawingName;
+	/** Adds a faint copy underneath, for wires that are drawn while scrolling. */
+	track?: boolean;
+}
+const { name, track = false } = Astro.props;
+const paths: string[] = drawings[name];
+---
+
+<svg viewBox="0 0 160 200" aria-hidden="true" focusable="false">
+	{track && <g class="track">{paths.map((d) => <path d={d} />)}</g>}
+	<g class="wire">{paths.map((d) => <path d={d} pathLength="1" />)}</g>
+</svg>
+
+<style>
+	svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		fill: none;
+		stroke-width: 4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.track {
+		stroke: var(--track);
+	}
+	.wire {
+		stroke: var(--wire);
+	}
+</style>

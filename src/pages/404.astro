@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { copy, path, type Lang } from '../content';
+
+// Static hosting serves one 404 page for every address, so it speaks both languages.
+const langs: Lang[] = ['ar', 'en'];
+---
+
+<Base lang="ar" page="404" title={copy.ar.notFound.title} description={copy.ar.notFound.text}>
+	<div class="page">
+		{
+			langs.map((lang) => (
+				<section lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+					<h1>{copy[lang].notFound.title}</h1>
+					<p>{copy[lang].notFound.text}</p>
+					<a href={path(lang, 'home')}>{copy[lang].notFound.back}</a>
+				</section>
+			))
+		}
+	</div>
+</Base>
+
+<style>
+	.page {
+		display: grid;
+		gap: 4rem;
+		max-width: 68rem;
+		margin-inline: auto;
+		padding: 5rem var(--gutter) 7rem;
+	}
+	h1 {
+		font-size: var(--step-3);
+	}
+	p {
+		margin-block: 0.75rem 1rem;
+	}
+</style>
