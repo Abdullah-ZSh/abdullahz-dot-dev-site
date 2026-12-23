@@ -1,0 +1,180 @@
+---
+import Base from '../layouts/Base.astro';
+import Drawing from './Drawing.astro';
+import { copy, path, type Lang } from '../content';
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang].home;
+---
+
+<Base lang={lang} page="home" title={t.title} description={t.description}>
+	<div class="story">
+		<section class="row hero">
+			<div class="rail" data-rail>
+				<Drawing name="plug" track />
+				<span class="run"></span>
+			</div>
+			<div class="text">
+				<h1>{t.heading}</h1>
+				<p class="intro">{t.intro}</p>
+				<p><a href={path(lang, 'projects')}>{t.cta}</a></p>
+			</div>
+		</section>
+
+		{
+			t.chapters.map((chapter) => (
+				<section class="row">
+					<div class="rail" data-rail>
+						<Drawing name={chapter.drawing} track />
+						<span class="run" />
+					</div>
+					<div class="text">
+						<h2>{chapter.title}</h2>
+						{chapter.paragraphs.map((text) => (
+							<p>{text}</p>
+						))}
+					</div>
+				</section>
+			))
+		}
+
+		<section class="row end">
+			<div class="rail" data-rail>
+				<button class="lamp" type="button" data-theme-toggle aria-label={t.end.lamp}>
+					<Drawing name="bulb" track />
+				</button>
+			</div>
+			<div class="text">
+				<h2>{t.end.title}</h2>
+				<p>{t.end.text}</p>
+			</div>
+		</section>
+	</div>
+</Base>
+
+<script>
+	// The wire is fully drawn by default. With motion allowed, it follows the scroll.
+	const rails = [...document.querySelectorAll<HTMLElement>('[data-rail]')];
+	const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+	const clamp = (n: number) => Math.min(1, Math.max(0, n));
+	let queued = false;
+
+	const draw = () => {
+		queued = false;
+		const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+		const pen = atEnd || reduced.matches ? Infinity : innerHeight * 0.72;
+		for (const rail of rails) {
+			const svg = rail.querySelector('svg')!.getBoundingClientRect();
+			const run = rail.querySelector('.run')?.getBoundingClientRect();
+			rail.style.setProperty('--drawn', String(clamp((pen - svg.top) / svg.height)));
+			if (run) rail.style.setProperty('--run', String(clamp((pen - run.top) / run.height)));
+		}
+	};
+	const queue = () => {
+		if (queued) return;
+		queued = true;
+		requestAnimationFrame(draw);
+	};
+	addEventListener('scroll', queue, { passive: true });
+	addEventListener('resize', queue);
+	reduced.addEventListener('change', queue);
+	document.fonts?.ready.then(queue);
+	draw();
+</script>
+
+<style>
+	.story {
+		--rail: 160px;
+		max-width: 62rem;
+		margin-inline: auto;
+		padding-inline: var(--gutter);
+	}
+	.row {
+		display: grid;
+		grid-template-columns: var(--rail) minmax(0, 1fr);
+		column-gap: clamp(1.25rem, 6vw, 5rem);
+	}
+	.rail {
+		--drawn: 1;
+		--run: 1;
+		display: flex;
+		flex-direction: column;
+	}
+	.rail :global(.wire path) {
+		stroke-dasharray: 1 1.1;
+		stroke-dashoffset: calc(1.02 - 1.02 * var(--drawn));
+	}
+	/* The straight stretch between two drawings, same thickness as their stroke. */
+	.run {
+		flex: 1;
+		position: relative;
+		width: calc(var(--rail) / 40);
+		margin: -1px auto;
+		background: var(--track);
+	}
+	.run::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: var(--wire);
+		transform: scaleY(var(--run));
+		transform-origin: top;
+	}
+	.text {
+		max-width: 34rem;
+		padding-block: 2rem 6rem;
+		font-size: var(--step-1);
+	}
+	.hero .text {
+		max-width: none;
+		padding-block: clamp(3rem, 12vh, 7.5rem) clamp(5rem, 16vh, 9rem);
+	}
+	h1 {
+		font-size: clamp(2.6rem, 8.6vw, 5.75rem);
+	}
+	.intro {
+		max-width: 30rem;
+		margin-block: 1.5rem 1.75rem;
+		font-size: var(--step-2);
+		line-height: 1.6;
+	}
+	h2 {
+		margin-bottom: 1rem;
+		font-size: var(--step-3);
+	}
+	.text p + p {
+		margin-top: 1rem;
+	}
+	.end .text {
+		padding-bottom: 7rem;
+	}
+	.lamp {
+		padding: 0;
+		border: 0;
+		border-radius: 1.5rem;
+		background: none;
+		cursor: pointer;
+	}
+	/* Lit in light mode, off in dark mode. */
+	:global([data-theme='light']) .lamp :global(.wire path:nth-child(-n + 2)) {
+		fill: color-mix(in srgb, var(--wire) 45%, transparent);
+	}
+	:global([data-theme='light']) .lamp :global(svg) {
+		filter: drop-shadow(0 0 18px color-mix(in srgb, var(--wire) 55%, transparent));
+	}
+	.lamp:hover :global(.wire) {
+		stroke: var(--ink);
+	}
+
+	@media (max-width: 40rem) {
+		.story {
+			--rail: 84px;
+		}
+		.text {
+			padding-block: 0.75rem 4rem;
+		}
+	}
+</style>
