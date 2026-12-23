@@ -22,7 +22,17 @@ const t = copy[lang].projects;
 				t.items.map((project) => (
 					<li>
 						<div class="art">
-							<Drawing name={project.drawing} />
+							{project.drawing && <Drawing name={project.drawing} />}
+							{project.logo &&
+								(['light', 'dark'] as const).map((theme) => (
+									<img
+										class={`logo on-${theme}`}
+										src={project.logo![theme]}
+										width={project.logo!.width}
+										height={project.logo!.height}
+										alt=""
+									/>
+								))}
 						</div>
 						<div class="about">
 							<h2>{project.name}</h2>
@@ -32,7 +42,7 @@ const t = copy[lang].projects;
 									{t.visit} <bdi dir="ltr">{project.url}</bdi>
 								</a>
 							)}
-							{project.offline && <p class="offline">{project.offline}</p>}
+							{project.note && <p class="note">{project.note}</p>}
 						</div>
 					</li>
 				))
@@ -92,12 +102,23 @@ const t = copy[lang].projects;
 	.art {
 		display: grid;
 		place-items: center;
-		padding-block: 1.75rem;
+		height: 17rem;
 		border-radius: 1.25rem;
 		background: var(--panel);
 	}
 	.art :global(svg) {
 		width: 11rem;
+	}
+	.logo {
+		width: 72%;
+		height: auto;
+	}
+	.on-dark,
+	:global([data-theme='dark']) .on-light {
+		display: none;
+	}
+	:global([data-theme='dark']) .on-dark {
+		display: block;
 	}
 	.about h2 {
 		font-size: var(--step-3);
@@ -107,11 +128,9 @@ const t = copy[lang].projects;
 		margin-block: 0.9rem 1.4rem;
 		font-size: var(--step-1);
 	}
-	.about .offline {
-		color: var(--muted);
-	}
-	.about .offline {
+	.about .note {
 		margin: 0;
+		color: var(--muted);
 		font-size: 1rem;
 	}
 	.visit {
@@ -174,7 +193,7 @@ const t = copy[lang].projects;
 			grid-template-columns: minmax(0, 1fr);
 		}
 		.art {
-			padding-block: 1rem;
+			height: 13rem;
 		}
 		.art :global(svg) {
 			width: 8.5rem;

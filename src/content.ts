@@ -13,14 +13,24 @@ interface Chapter {
   paragraphs: string[];
 }
 
+interface Logo {
+  /** One file per theme: for light and for dark backgrounds. */
+  light: string;
+  dark: string;
+  width: number;
+  height: number;
+}
+
 interface Project {
-  drawing: DrawingName;
+  /** The project's own logo, or one of our drawings when it has none. */
+  logo?: Logo;
+  drawing?: DrawingName;
   name: string;
   description: string;
   /** Live address, without the protocol. */
   url?: string;
-  /** Shown instead of a link when the project is offline. */
-  offline?: string;
+  /** Short remark under the description, such as availability or an exhibition. */
+  note?: string;
 }
 
 interface Certificate {
@@ -139,24 +149,34 @@ export const copy: Record<Lang, Copy> = {
     projects: {
       title: "أعمالي | عبدالله الشرعان",
       description:
-        "مشاريع عبدالله الشرعان: منصة رُشد، منصة اسأل معلمك، وموقع جواز الوطن، مع شهاداته في المجال.",
+        "مشاريع عبدالله الشرعان: منصة رُشد، منصة اسأل معلمك، موقع جواز الوطن، ومنصة تقييم مواقع الطاقة الشمسية في الجوف، مع شهاداته في المجال.",
       heading: "أعمالي",
       intro: "أشياء بنيتها، وشهادات أخذتها في الطريق.",
       visit: "زيارة",
       items: [
         {
-          drawing: "compass",
+          logo: {
+            light: "/logos/rushd-light.svg",
+            dark: "/logos/rushd-dark.svg",
+            width: 1102,
+            height: 480,
+          },
           name: "منصة رُشد",
           description:
             "محتار وش تتخصص؟ رُشد يبدأ معك من الشغل اللي تحبه، ويوريك مهاراته وشهاداته والتخصص والجامعة اللي توصلك له. 42 مهنة، و76 تخصصًا، و31 جامعة.",
           url: "rushd.abdullahz.dev",
         },
         {
-          drawing: "question",
+          logo: {
+            light: "/logos/ask-light.webp",
+            dark: "/logos/ask-dark.webp",
+            width: 1000,
+            height: 208,
+          },
           name: "منصة اسأل معلمك",
           description:
             "منتدى يطرح فيه الطلاب أسئلتهم ويرد عليها المعلمون والطلاب، مخصص لطلاب القدرات والتحصيلي.",
-          offline: "كانت منشورة، وحاليًا غير متاحة",
+          note: "كانت منشورة، وحاليًا غير متاحة",
         },
         {
           drawing: "passport",
@@ -164,6 +184,13 @@ export const copy: Record<Lang, Copy> = {
           description:
             "موقع فعالية لليوم الوطني. استكشف خمس محطات سعودية، تعرّف على حكاياتها، واجمع أختامها في جوازك.",
           url: "sa.abdullahz.dev",
+        },
+        {
+          drawing: "solar",
+          name: "منصة ذكية لتقييم المواقع المرشحة لمشاريع الطاقة الشمسية في منطقة الجوف",
+          description:
+            "يهدف مشروع JOUF SOLAR INTELLIGENCE إلى تطوير منصة رقمية تفاعلية تساعد على تقييم المواقع المرشحة لإنشاء مشاريع الطاقة الشمسية في منطقة الجوف، من خلال تحليل البيانات الجغرافية والمناخية، وتقديم نتائج واضحة تساعد على المقارنة بين المواقع واتخاذ قرارات أكثر استنارة.",
+          note: "شاركت به في معرض الطاقة المتجددة",
         },
       ],
       certsHeading: "شهادات في المجال",
@@ -278,24 +305,34 @@ export const copy: Record<Lang, Copy> = {
     projects: {
       title: "My work | Abdullah Al-Sharaan",
       description:
-        "Projects by Abdullah Al-Sharaan: Rushd, Ask Your Teacher and the Homeland Passport, plus his certificates.",
+        "Projects by Abdullah Al-Sharaan: Rushd, Ask Your Teacher, the Homeland Passport and Jouf Solar Intelligence, plus his certificates.",
       heading: "My work",
       intro: "Things I’ve built, and certificates I picked up on the way.",
       visit: "Visit",
       items: [
         {
-          drawing: "compass",
+          logo: {
+            light: "/logos/rushd-light.svg",
+            dark: "/logos/rushd-dark.svg",
+            width: 1102,
+            height: 480,
+          },
           name: "Rushd",
           description:
             "Not sure what to major in? Rushd starts with the job you’d love, then shows you its skills and certificates, and the major and university that get you there. 42 careers, 76 majors and 31 universities.",
           url: "rushd.abdullahz.dev",
         },
         {
-          drawing: "question",
+          logo: {
+            light: "/logos/ask-light.webp",
+            dark: "/logos/ask-dark.webp",
+            width: 1000,
+            height: 208,
+          },
           name: "Ask Your Teacher",
           description:
             "A forum where students post questions and teachers and other students answer them, made for students preparing for the Qudurat and Tahsili exams.",
-          offline: "Was live, currently offline",
+          note: "Was live, currently offline",
         },
         {
           drawing: "passport",
@@ -303,6 +340,13 @@ export const copy: Record<Lang, Copy> = {
           description:
             "An event site for Saudi National Day. Explore five Saudi stops, learn their stories, and collect their stamps in your passport.",
           url: "sa.abdullahz.dev",
+        },
+        {
+          drawing: "solar",
+          name: "A smart platform for assessing candidate solar energy sites in Al-Jouf",
+          description:
+            "Jouf Solar Intelligence aims to be an interactive platform that helps assess candidate sites for solar projects in the Al-Jouf region. It analyzes geographic and climate data and presents clear results, so sites are easier to compare and decisions are better informed.",
+          note: "Presented at the Renewable Energy Exhibition",
         },
       ],
       certsHeading: "Certificates",
