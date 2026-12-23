@@ -3,9 +3,9 @@ import type { DrawingName } from "./drawings";
 
 export type Lang = "ar" | "en";
 
-export const EMAIL = "contact@abdullahz.dev";
+export const EMAIL = "abdullah.z.alsharaan@gmail.com";
 export const GITHUB = "https://github.com/Abdullah-ZSh";
-export const X = "https://x.com/abdullah_zsh";
+export const X = "https://x.com/A_Alsharaan";
 
 interface Chapter {
   drawing: DrawingName;
