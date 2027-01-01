@@ -149,7 +149,7 @@ export const copy: Record<Lang, Copy> = {
     projects: {
       title: "أعمالي | عبدالله الشرعان",
       description:
-        "مشاريع عبدالله الشرعان: منصة رُشد، منصة اسأل معلمك، موقع جواز الوطن، ومنصة تقييم مواقع الطاقة الشمسية في الجوف، مع شهاداته في المجال.",
+        "مشاريع عبدالله الشرعان: منصة رُشد، منصة اسأل معلمك، موقع جواز الوطن، منصة تقييم مواقع الطاقة الشمسية في الجوف، وموقع يومي، مع شهاداته في المجال.",
       heading: "أعمالي",
       intro: "أشياء بنيتها، وشهادات أخذتها في الطريق.",
       visit: "زيارة",
@@ -191,6 +191,19 @@ export const copy: Record<Lang, Copy> = {
           description:
             "يهدف مشروع JOUF SOLAR INTELLIGENCE إلى تطوير منصة رقمية تفاعلية تساعد على تقييم المواقع المرشحة لإنشاء مشاريع الطاقة الشمسية في منطقة الجوف، من خلال تحليل البيانات الجغرافية والمناخية، وتقديم نتائج واضحة تساعد على المقارنة بين المواقع واتخاذ قرارات أكثر استنارة.",
           note: "شاركت به في معرض الطاقة المتجددة",
+        },
+        {
+          logo: {
+            light: "/logos/yawmi.svg",
+            dark: "/logos/yawmi.svg",
+            width: 1102,
+            height: 480,
+          },
+          name: "يومي",
+          description:
+            "موقعي الشخصي اللي أرتّب فيه يومي. بدل ما أتنقل بين كم تطبيق، جمعت في مكان واحد خطة مذاكرتي، وجدول تماريني، ومصاريفي، والفعاليات اللي ناوي أحضرها، ومعها إحصائيات توريني تقدمي.",
+          note: "بنيته لنفسي، فالرابط يوقفك عند صفحة الدخول",
+          url: "my.abdullahz.dev",
         },
       ],
       certsHeading: "شهادات في المجال",
@@ -305,7 +318,7 @@ export const copy: Record<Lang, Copy> = {
     projects: {
       title: "My work | Abdullah Al-Sharaan",
       description:
-        "Projects by Abdullah Al-Sharaan: Rushd, Ask Your Teacher, the Homeland Passport and Jouf Solar Intelligence, plus his certificates.",
+        "Projects by Abdullah Al-Sharaan: Rushd, Ask Your Teacher, the Homeland Passport, Jouf Solar Intelligence and Yawmi, plus his certificates.",
       heading: "My work",
       intro: "Things I’ve built, and certificates I picked up on the way.",
       visit: "Visit",
@@ -347,6 +360,19 @@ export const copy: Record<Lang, Copy> = {
           description:
             "Jouf Solar Intelligence aims to be an interactive platform that helps assess candidate sites for solar projects in the Al-Jouf region. It analyzes geographic and climate data and presents clear results, so sites are easier to compare and decisions are better informed.",
           note: "Presented at the Renewable Energy Exhibition",
+        },
+        {
+          logo: {
+            light: "/logos/yawmi.svg",
+            dark: "/logos/yawmi.svg",
+            width: 1102,
+            height: 480,
+          },
+          name: "Yawmi (My Day)",
+          description:
+            "My personal site for organizing my day. Instead of jumping between apps, I put my study plan, workout schedule, spending and the events I plan to attend in one place, with stats that show my progress.",
+          note: "I built it for myself, so the link stops at the sign-in page",
+          url: "my.abdullahz.dev",
         },
       ],
       certsHeading: "Certificates",
